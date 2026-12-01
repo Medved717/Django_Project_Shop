@@ -12,6 +12,10 @@ class Blog(models.Model):
     is_published = models.BooleanField(verbose_name='Опубликовано', help_text='Отметьте факт опубликования статьи.',
                                        default=False)
 
+    def __str__(self):
+        return self.heading
+
+
     class Meta:
         verbose_name = 'Блог'
         verbose_name_plural = 'Блоги'
