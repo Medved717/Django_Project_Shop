@@ -1,19 +1,17 @@
-from django.shortcuts import render
-
-from catalog.models import Product
-
-
-def contacts(requests):
-    return render(requests, 'catalog/contacts.html')
+from .models import Product
+from django.views.generic import ListView, DetailView, TemplateView
 
 
-def home(request):
-    products = Product.objects.all()
-    context = {'products': products}
-    return render(request, 'catalog/home.html', context)
+class ProductListView(ListView):
+    model = Product
+    template_name = 'catalog/product_list.html'
+    context_object_name = 'products'
 
 
-def details(request, id_product):
-    product = Product.objects.get(id=id_product)
-    context = {'product': product}
-    return render(request, 'catalog/details.html', context)
+class ProductDetailView(DetailView):
+    model = Product
+    template_name = 'catalog/product_detail.html'
+    context_object_name = 'product'
+
+class ContactsTemplateView(TemplateView):
+    template_name = 'catalog/contacts.html'
