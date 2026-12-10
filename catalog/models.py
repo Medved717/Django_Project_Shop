@@ -25,6 +25,7 @@ class Product(models.Model):
     buying_price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name='цена за покупку')
     created_at = models.DateField(verbose_name='Дата создания', auto_now_add=True)
     updated_at = models.DateTimeField(verbose_name='Дата последнего изменения', auto_now=True)
+    publish = models.BooleanField(verbose_name='Статус публикации', default=False)
 
     def __str__(self):
         return self.name
