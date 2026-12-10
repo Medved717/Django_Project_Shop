@@ -2,7 +2,10 @@ from .forms import ProductForm, CategoryForm
 from .models import Product, Category
 from django.views.generic import ListView, DetailView, TemplateView, UpdateView, CreateView, DeleteView
 from django.urls import reverse_lazy
-from django.forms.models import inlineformset_factory
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.shortcuts import get_object_or_404, redirect
+from django.http import HttpResponseForbidden
+from django.views import View
 
 
 class ProductListView(ListView):
@@ -40,6 +43,17 @@ class ProductDeleteView(DeleteView):
     success_url = reverse_lazy('catalog:product_list')
 
 
+class UnpublishProduct(LoginRequiredMixin, View):
+    def post(self, request, pk):
+        product = get_object_or_404(Product, pk=pk)
+
+        if not request.user.has_perm('catalog.can_unpublish_product'):
+            return HttpResponseForbidden('У Вас нет доступа для снятия продукта с публикации.')
+        product.publish = False
+        product.save()
+        return redirect('catalog:product_list')
+
+
 class ContactsTemplateView(TemplateView):
     template_name = 'catalog/contacts.html'
 
@@ -71,3 +85,4 @@ class CategoryDeleteView(DeleteView):
     context_object_name = 'category'
     template_name = 'catalog/category_delete.html'
     success_url = reverse_lazy('catalog:product_list')
+
