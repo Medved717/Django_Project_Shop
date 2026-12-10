@@ -20,13 +20,13 @@ class ProductListView(ListView):
         return Product.objects.filter(publish=True)
 
 
-+class ProductDetailView(LoginRequiredMixin, DetailView):
+class ProductDetailView(LoginRequiredMixin, DetailView):
     model = Product
     template_name = 'catalog/product_detail.html'
     context_object_name = 'product'
 
 
-+class ProductCreateView(LoginRequiredMixin, CreateView):
+class ProductCreateView(LoginRequiredMixin, CreateView):
     model = Product
     form_class = ProductForm
     template_name = 'catalog/product_form.html'
@@ -53,12 +53,12 @@ class ProductUpdateView(LoginRequiredMixin, UpdateView):
     def dispatch(self, request, pk):
         product = get_object_or_404(Product, pk=pk)
 
-    user = request.user
+        user = request.user
 
-    if product.owner != user and not user.groups.filter(name='Модератор продуктов').exists():
-        return HttpResponseForbidden('Отсутствуют права на редактирование продукта.')
+        if product.owner != user and not user.groups.filter(name='Модератор продуктов').exists():
+            return HttpResponseForbidden('Отсутствуют права на редактирование продукта.')
 
-    return super().dispatch(request, pk)
+        return super().dispatch(request, pk)
 
 
 class ProductDeleteView(LoginRequiredMixin, DeleteView):
@@ -96,7 +96,7 @@ class CategoryUpdateView(LoginRequiredMixin, UpdateView):
     context_object_name = 'category'
 
 
-+class CategoryDeleteView(LoginRequiredMixin, DeleteView):
+class CategoryDeleteView(LoginRequiredMixin, DeleteView):
     model = Category
     form_class = CategoryForm
     template_name = 'catalog/category_form.html'
