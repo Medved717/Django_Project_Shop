@@ -1,6 +1,3 @@
-from itertools import product
-from urllib import request
-
 from .forms import ProductForm, CategoryForm
 from .models import Product, Category
 from django.views.generic import ListView, DetailView, TemplateView, UpdateView, CreateView, DeleteView
