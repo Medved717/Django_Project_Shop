@@ -1,7 +1,7 @@
 from .forms import ProductForm, CategoryForm
 from .models import Product, Category
 from django.views.generic import ListView, DetailView, TemplateView, UpdateView, CreateView, DeleteView
-from django.urls import reverse_lazy
+from django.urls import reverse_lazy, reverse
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import get_object_or_404, redirect
 from django.http import HttpResponseForbidden
@@ -89,16 +89,19 @@ class CategoryCreateView(LoginRequiredMixin, CreateView):
 
 
 class CategoryUpdateView(LoginRequiredMixin, UpdateView):
-    template_name = 'catalog/category_detail.html'
-    context_object_name = 'category'
-
-
-class CategoryDeleteView(LoginRequiredMixin, DeleteView):
     model = Category
     form_class = CategoryForm
     template_name = 'catalog/category_form.html'
     context_object_name = 'category'
-    success_url = reverse_lazy('catalog:product_list')
+
+    def get_success_url(self):
+        return reverse('catalog:category_detail', kwargs={'pk': self.object.pk})
+
+
+class CategoryDetailView(LoginRequiredMixin, DetailView):
+    model = Category
+    template_name = 'catalog/category_detail.html'
+    context_object_name = 'category'
 
 
 class CategoryDeleteView(LoginRequiredMixin, DeleteView):
