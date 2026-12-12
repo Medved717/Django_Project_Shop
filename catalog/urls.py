@@ -1,12 +1,13 @@
 from django.urls import path
 from . import views
+from django.views.decorators.cache import cache_page
 
 app_name = 'catalog'
 
 urlpatterns = [
     path('contacts/', views.ContactsTemplateView.as_view(), name='contact'),
     path('product_list/', views.ProductListView.as_view(), name='product_list'),
-    path('product_detail/<int:pk>', views.ProductDetailView.as_view(), name='product_detail'),
+    path('product_detail/<int:pk>', cache_page(60 * 15)(views.ProductDetailView.as_view()), name='product_detail'),
     path('product_form/', views.ProductCreateView.as_view(), name='product_create'),
     path('product_form/<int:pk>', views.ProductUpdateView.as_view(), name='product_update'),
     path('product_delete/<int:pk>', views.ProductDeleteView.as_view(), name='product_delete'),
