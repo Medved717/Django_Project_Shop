@@ -3,10 +3,11 @@ from django.views.generic import CreateView
 from users.forms import UserRegister
 from django.core.mail import send_mail
 import secrets
-from config.settings import EMAIL_HOST_USER
+# from config.settings import EMAIL_HOST_USER
 from django.shortcuts import get_object_or_404, redirect
 from users.models import User
 from django.urls import reverse
+import os
 
 
 class RegisterView(CreateView):
@@ -25,7 +26,7 @@ class RegisterView(CreateView):
         send_mail(
             subject='Добро пожоловать на наш сервис!',
             message=f'Для подтверждения аккаунта перейдите по следующей ссылке {url}',
-            from_email=EMAIL_HOST_USER,
+            from_email=os.getenv("EMAIL_HOST_USER"),
             recipient_list=[user.email]
         )
         return super().form_valid(form)
