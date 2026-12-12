@@ -127,3 +127,13 @@ class CategoryDeleteView(LoginRequiredMixin, DeleteView):
     template_name = 'catalog/category_delete.html'
     success_url = reverse_lazy('catalog:product_list')
 
+
+class CategoryProductView(LoginRequiredMixin, ListView):
+    model = Product
+    template_name = 'catalog/product_list_category.html'
+    context_object_name = 'products'
+
+    def get_queryset(self):
+        category_name = self.kwargs.get('category_name')
+        return CategoryProductService.view_category_product(category_name)
+
