@@ -6,6 +6,8 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import get_object_or_404, redirect
 from django.http import HttpResponseForbidden
 from django.views import View
+from django.core.cache import cache
+from .services import CategoryProductService
 
 
 class ProductListView(ListView):
@@ -14,7 +16,22 @@ class ProductListView(ListView):
     context_object_name = 'products'
 
     def get_queryset(self):
-        return Product.objects.filter(publish=True)
+        queryset = cache.get('product_list')
+        if queryset is None:
+            queryset = list(Product.objects.filter(publish=True))
+            cache.set('product_list', queryset, 60 * 15)
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context_data = super().get_context_data(**kwargs)
+        context_data['categories'] = Category.objects.all()
+        return context_data
+
+    def get(self, request, *args, **kwargs):
+        category_name = request.GET.get('category')
+        if category_name:
+            return redirect('catalog:product_category', category_name=category_name)
+        return super().get(request, *args, **kwargs)
 
 
 class ProductDetailView(LoginRequiredMixin, DetailView):
